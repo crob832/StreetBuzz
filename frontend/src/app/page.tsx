@@ -134,11 +134,12 @@ export default function Page() {
   }, [filteredTickerSeries, focus]);
   const priceBuzzCorr = useMemo(()=>{
     if (!priceRows || !buzzForFocus || buzzForFocus.length===0) return null as null | number;
-    const mapBuzz = new Map(buzzForFocus.map(r=>[r.date, r.buzz]));
-    const dates = priceRows.map(r=>r.date).filter(d=>mapBuzz.has(d));
+    const mapBuzz = new Map(buzzForFocus.map((r: {date: string; buzz: number})=>[r.date, r.buzz] as const));
+    const pr = priceRows as {date:string; close:number}[];
+    const dates = pr.map((r: {date:string; close:number})=>r.date).filter((d: string)=>mapBuzz.has(d));
     if (dates.length < 5) return null;
     const x = dates.map(d=>mapBuzz.get(d) as number);
-    const y = dates.map(d=>priceRows.find(pr=>pr.date===d)!.close);
+    const y = dates.map(d=>pr.find((row: {date:string; close:number})=>row.date===d)!.close);
     const zn = (arr:number[])=>{
       const m = arr.reduce((a,b)=>a+b,0)/arr.length;
       const v = Math.sqrt(arr.reduce((a,b)=>a+(b-m)*(b-m),0)/(arr.length||1));

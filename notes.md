@@ -145,5 +145,5 @@ Deploy (GitHub → Render + Vercel)
   - After deploy, note the API URL (e.g., https://investor-pulse-api.onrender.com/health).
 - Frontend (Vercel or Render):
   - Vercel: Import the repo, set project root to `frontend`, add env `NEXT_PUBLIC_API_BASE` → your API URL, deploy.
-  - Or Render Node service (already in render.yaml), ensure `NEXT_PUBLIC_API_BASE` is your API URL.
+  - Or Render Node service (already in render.yaml), ensure `NEXT_PUBLIC_API_BASE` is your API URL. Use Node 18+ (set `engines.node` in `frontend/package.json` or `NODE_VERSION` env var). Render uses `next start` with `-H 0.0.0.0`.
   - Open the frontend URL and use “Fetch & Analyze”.
