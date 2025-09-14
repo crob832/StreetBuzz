@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+requests
+feedparser
+pandas
+numpy
+apscheduler
+yfinance
+
+# Optional sentiment backends (install if desired)
+# transformers
+# torch
+# nltk

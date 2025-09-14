@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: investor-pulse-api
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PULSE_HF_LOCAL_ONLY
+        value: "1"
+      - key: PULSE_FETCH_TIMEOUT
+        value: "8"
+      - key: PULSE_RSS_MAX
+        value: "1"
+      - key: PULSE_DISABLE_RSS
+        value: "true"
+
+  - type: web
+    name: investor-pulse-frontend
+    env: node
+    plan: free
+    buildCommand: cd frontend && npm install && npm run build
+    startCommand: cd frontend && npm run start -- -p $PORT
+    envVars:
+      - key: NEXT_PUBLIC_API_BASE
+        value: https://investor-pulse-api.onrender.com

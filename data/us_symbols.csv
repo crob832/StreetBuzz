@@ -1,0 +1,21 @@
+ticker,name,aliases
+AAPL,Apple,apple|iphone|$AAPL
+MSFT,Microsoft,microsoft|windows|office|$MSFT
+NVDA,NVIDIA,nvidia|gpu|rtx|$NVDA
+AMZN,Amazon,amazon|prime|aws|$AMZN
+GOOGL,Alphabet,google|$GOOGL|GOOG|$GOOG
+META,Meta Platforms,facebook|fb|instagram|whatsapp|$META
+TSLA,Tesla,tesla|elon|$TSLA
+SPY,SPDR S&P 500 ETF,spy|$SPY
+QQQ,Invesco QQQ,qqq|$QQQ
+VTI,Vanguard Total Stock Market ETF,vti|$VTI
+JPM,JPMorgan Chase,jpmorgan|chase|$JPM
+BAC,Bank of America,bank of america|bofa|$BAC
+V,Visa,visa|$V
+MA,Mastercard,mastercard|$MA
+AMD,Advanced Micro Devices,amd|ryzen|$AMD
+INTC,Intel,intel|$INTC
+NFLX,Netflix,netflix|$NFLX
+CRM,Salesforce,salesforce|$CRM
+ADBE,Adobe,adobe|$ADBE
+CSCO,Cisco,cisco|$CSCO
